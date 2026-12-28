@@ -3039,7 +3039,7 @@ window.HW=(function(){
 <script>
 /* ---------- Backups: everything (yours and Block Quest) in one file you keep ---------- */
 (function(){
-  const $=id=>document.getElementById(id),KEYS=["mathreps","mathreps-prog","mathreps-kid2","mathreps-mode"];
+  const $=id=>document.getElementById(id),KEYS=["mathreps","mathreps-prog","mathreps-kid2","mathreps-mode","mathreps-hw"];
   function age(){let t=0;try{t=+localStorage.getItem("mathreps-lastBackup")||0}catch(e){}
     const el=$("bkAge");if(!el)return;if(!t){el.textContent="No backup yet.";el.className="bkwarn";return}
     const d=Math.floor((Date.now()-t)/864e5);el.textContent="Last backup: "+(d===0?"today":d===1?"yesterday":d+" days ago")+".";el.className=d>=14?"bkwarn":""}
@@ -3049,6 +3049,7 @@ window.HW=(function(){
   $("bkIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||o.app!=="Math Reps"||!o.data)throw 0;
       const cur=localStorage.getItem("mathreps"),inc=o.data.mathreps;
       if(inc&&cur&&typeof mergeState==="function"){const m=mergeState(normalize(JSON.parse(cur)),normalize(JSON.parse(inc)));localStorage.setItem("mathreps",JSON.stringify(m))}else if(inc)localStorage.setItem("mathreps",inc);
+      if(o.data["mathreps-hw"]){try{const a=JSON.parse(localStorage.getItem("mathreps-hw")||"{}"),inc=JSON.parse(o.data["mathreps-hw"]);for(const c in inc){const set=new Set(a[c]||[]);inc[c].forEach(v=>set.add(v));a[c]=[...set].slice(-40)}localStorage.setItem("mathreps-hw",JSON.stringify(a))}catch(x){}}
       ["mathreps-prog","mathreps-kid2"].forEach(k=>{if(o.data[k]){const a=localStorage.getItem(k);let keep=o.data[k];try{if(a&&(JSON.parse(a).at||0)>(JSON.parse(o.data[k]).at||0))keep=a}catch(x){}localStorage.setItem(k,keep)}});
       alert("Backup restored. Your progress was merged: nothing on this device was lost.");location.reload()}
     catch(x){alert("That file isn't a Math Reps backup.")}e.target.value=""};
