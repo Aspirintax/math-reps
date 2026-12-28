@@ -88,7 +88,7 @@ code{font-family:var(--mono);font-size:.92em}
 .hintbox{display:grid;gap:8px}
 .focusbox{display:grid;gap:8px}.fpgh{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.fpgh>div{flex:1;min-width:220px}.frow{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.ft{width:2.6em;font-weight:700}
 .fc{font:600 13px/1 var(--mono,monospace);padding:6px 6px;border-radius:5px;border:1.5px solid var(--line,#ccd);min-width:3.4em;text-align:center}.fc.n1{background:color-mix(in srgb,var(--accent,#0D6C64) 18%,transparent)}.fc.n2{background:color-mix(in srgb,var(--accent,#0D6C64) 45%,transparent)}.fc.n3{background:var(--accent,#0D6C64);color:#fff;border-color:transparent}
-.pnew{display:grid;gap:4px;margin:6px 0 10px;padding:10px 14px;border:2px solid var(--accent,#2E6B5E);border-radius:8px;font-size:15px;line-height:1.4}.pnew b{font-size:17px}.pnew[hidden]{display:none}.bk label.btn{display:inline-flex;align-items:center}.bk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin-top:6px}.bk .btn{font-size:14px;min-height:40px;padding:8px 14px}.bkwarn{color:var(--warn);font-weight:600}.pex{margin-top:6px}.pex summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0;min-height:44px;display:flex;align-items:center}.pexq{font:600 22px/1.4 var(--mono);margin:6px 0 12px;text-align:center}.pexs{display:grid;gap:18px}.pexs svg{display:block;width:100%;height:auto}.tmap{display:grid;gap:8px;margin-bottom:14px}.tmap .mnode.off{opacity:.45}
+.pnew{display:grid;gap:4px;margin:6px 0 10px;padding:10px 14px;border:2px solid var(--accent,#2E6B5E);border-radius:8px;font-size:15px;line-height:1.4}.pnew b{font-size:17px}.pnew[hidden]{display:none}#padGo{display:none!important}.bk label.btn{display:inline-flex;align-items:center}.bk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin-top:6px}.bk .btn{font-size:14px;min-height:40px;padding:8px 14px}.bkwarn{color:var(--warn);font-weight:600}.pex{margin-top:6px}.pex summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0;min-height:44px;display:flex;align-items:center}.pexq{font:600 22px/1.4 var(--mono);margin:6px 0 12px;text-align:center}.pexs{display:grid;gap:18px}.pexs svg{display:block;width:100%;height:auto}.tmap{display:grid;gap:8px;margin-bottom:14px}.tmap .mnode.off{opacity:.45}
 .frc{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin:0 .1em}.frc span:first-child{border-bottom:.08em solid currentColor;padding:0 .15em}
 .hstep{display:grid;gap:8px;background:var(--bg);border-radius:12px;padding:12px 14px;color:var(--ink)}
 .hstep b{font:600 16px var(--display)}.hstep p{margin:0;font-size:16px;line-height:1.55}
@@ -581,7 +581,7 @@ body.kidmode .wrap>:not(.modebar):not(#kid){display:none!important}
       </div>
     </div>
     <pre class="work" id="glog" hidden></pre>
-    <p class="note padhint">Write your final answer in the ANSWER box (bottom right), then tap Check right under it. Tap the pad once with a finger to bring the palette to your Pencil (or to your finger if the Pencil is away); tap beside the palette to hide it. Two-finger tap undoes, three-finger tap redoes. <button type="button" class="linkish" id="logBtn">Gesture log</button> Tap STEP or a color to start each new step in its own color. Drag the dots to park the palette somewhere else.</p>
+    <p class="note padhint">Work it out here, then write your final answer in the answer field at the top left (Scribble turns Pencil writing into numbers) and tap Check. Tap the pad once with a finger to bring the palette to your Pencil (or to your finger if the Pencil is away); tap beside the palette to hide it. Two-finger tap undoes, three-finger tap redoes. <button type="button" class="linkish" id="logBtn">Gesture log</button> Tap STEP or a color to start each new step in its own color. Drag the dots to park the palette somewhere else.</p>
    </div>
   </section>
 
@@ -1347,7 +1347,7 @@ function next(){
   const choice=cur.kind==="choice";$("pAnswer").hidden=choice;$("pChoice").hidden=!choice;
   if(choice){const opts=cur.opts||["OK","FLAG"];$("pChoice").innerHTML=opts.map((o,i)=>'<button class="btn big" data-i="'+i+'">'+o+"</button>").join("")}
   const inp=$("ans");inp.value="";inp.disabled=false;inp.setAttribute("inputmode",S.kb==="native"?(cur.kind==="div"?"text":"numeric"):"none");const typed=S.kb==="native";$("akeys").hidden=true;inp.hidden=!typed;inp.readOnly=!typed;
-  inp.placeholder=cur.kind==="div"?"e.g. 24 R1":"Answer";
+  inp.placeholder=cur.kind==="div"?"e.g. 24 R1":window.STANDALONE?"Write answer here":"Answer";
   $("go").textContent="Check";
   $("fb").className="fb";$("fb").textContent=cur.note||"";
   $("work").hidden=true;$("hint").hidden=true;$("hintBtn").hidden=false;
@@ -1893,9 +1893,9 @@ function drawStroke(c,st){const p=st.pts;if(!p.length)return;c.save();c.strokeSt
   else for(let i=1;i<p.length;i++){c.lineWidth=st.w*(p[i-1][2]+p[i][2])/2;c.beginPath();c.moveTo(p[i-1][0],p[i-1][1]);c.lineTo(p[i][0],p[i][1]);c.stroke()}
   c.restore()}
 function ansZone(){const W=wrap.clientWidth,H=wrap.clientHeight,w=Math.min(340,Math.max(220,W*.4)),h=Math.min(150,Math.max(110,H*.2));return{x:W-w-12,y:H-h-12-60,w,h}}
-function placePadGo(){const z=ansZone(),b=$("padGo");b.style.left=z.x+"px";b.style.top=(z.y+z.h+8)+"px";b.style.width=z.w+"px"}
+function placePadGo(){if(window.STANDALONE){const b=document.getElementById("padGo");if(b)b.hidden=true;return}const z=ansZone(),b=$("padGo");b.style.left=z.x+"px";b.style.top=(z.y+z.h+8)+"px";b.style.width=z.w+"px"}
 function inZone(st){const z=ansZone();let n=0;for(const q of st.pts)if(q[0]>=z.x&&q[0]<=z.x+z.w&&q[1]>=z.y&&q[1]<=z.y+z.h)n++;return n>0&&n>=st.pts.length/2}
-function drawZone(c){const z=ansZone();c.save();c.fillStyle=tok("--zone-fill")||"rgba(13,108,100,.06)";c.fillRect(z.x,z.y,z.w,z.h);c.setLineDash([7,5]);c.strokeStyle=tok("--accent")||"#0D6C64";c.lineWidth=1.6;c.strokeRect(z.x+.5,z.y+.5,z.w,z.h);
+function drawZone(c){if(window.STANDALONE)return;const z=ansZone();c.save();c.fillStyle=tok("--zone-fill")||"rgba(13,108,100,.06)";c.fillRect(z.x,z.y,z.w,z.h);c.setLineDash([7,5]);c.strokeStyle=tok("--accent")||"#0D6C64";c.lineWidth=1.6;c.strokeRect(z.x+.5,z.y+.5,z.w,z.h);
   c.setLineDash([]);c.fillStyle=tok("--accent")||"#0D6C64";c.font="600 12px "+(tok("--mono")||"monospace");c.fillText("ANSWER",z.x+10,z.y+18);c.restore()}
 function redraw(){const W=wrap.clientWidth,H=wrap.clientHeight;bctx.clearRect(0,0,W,H);
   if(P.grid){bctx.save();bctx.strokeStyle=tok("--grid")||"#E3EAE6";bctx.lineWidth=1;bctx.beginPath();
@@ -2142,11 +2142,11 @@ function zoneBlob(){const z=ansZone(),sc=3,c=document.createElement("canvas");c.
   const x=c.getContext("2d");x.fillStyle="#ffffff";x.fillRect(0,0,c.width,c.height);x.scale(sc,sc);x.translate(-z.x,-z.y);
   strokes.filter(inZone).forEach(st=>drawStroke(x,{...st,c:"#000000"}));return new Promise(r=>c.toBlob(r,"image/png"))}
 function setGo(t,busy){const g=$("go");g.textContent=t;g.disabled=!!busy}
-async function padCheck(){
+async function padCheck(){if(window.STANDALONE){padFallback('Write your answer in the answer field at the top (with the Pencil, Scribble turns your writing into numbers), then Check. The pad is scratch paper.');try{$('ans').focus()}catch(e){}return}
   if(!cur||answered||reading)return;
   if(cur.kind==="choice"){$("fb").className="fb warn";$("fb").textContent="Tap your choice on the left for this one.";return}
   if(!strokes.some(inZone)){$("fb").className="fb warn";$("fb").textContent="Write your final answer in the ANSWER box at the bottom right of the pad.";flashAction("Answer goes in the box");return}
-  if(!sampler){padFallback("Reading handwriting isn't available right now, so type this one.");return}
+  if(!sampler){padFallback(window.STANDALONE?"Write your answer in the answer field at the top (Scribble turns Pencil writing into numbers), then Check. The pad is for working it out.":"Reading handwriting isn't available right now, so type this one.");try{$("ans").focus()}catch(e){};return}
   if(stopAt==null){stopAt=performance.now();stopKind="check"}reading=true;setGo("Reading...",true);$("fb").className="fb";$("fb").textContent="Reading your answer...";
   const fmtHint=cur.kind==="div"?"a whole number, optionally followed by R and a remainder (like 24 R1)":cur.dec?"a single number that may have a decimal point (like 37.5 or 0.375)":"a single number, which may be negative";
   const prompt="The image is a handwritten math answer written with a stylus. Transcribe exactly what is written, digit by digit. Do not solve or correct anything; if a digit is ambiguous, pick the closest reading of the strokes. "+
