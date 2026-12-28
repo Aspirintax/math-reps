@@ -13,5 +13,9 @@ Whenever Math Reps changes, update this repository too:
 3. Open index.html in a browser to check it loads with no errors, then commit and push to main.
    Installed copies pick the update up the next time they open with internet.
 
+Offline handwriting: tools/hw.js (reader) and tools/hw-model.json (small digit network, MNIST + R) are injected
+by the build script. The reader learns the writer's own handwriting in browser storage (key mathreps-hw);
+never clear that key.
+
 Never put progress-wiping changes in: progress lives in the device's browser storage
 (keys mathreps, mathreps-prog, mathreps-kid2), and backups use the "Back up progress" button.
