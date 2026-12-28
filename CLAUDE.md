@@ -11,7 +11,8 @@ Whenever Math Reps changes, update this repository too:
 2. From the repo root: `python3 tools/build-offline.py /tmp/math-reps.html`
    (rebuilds index.html with the offline-only pieces and bumps the cache version in sw.js).
 3. Open index.html in a browser to check it loads with no errors, then commit and push to main.
-   Installed copies pick the update up the next time they open with internet.
+   Installed copies pick the update up the next time they open with internet, or right away with the
+   "Check for update" button at the top (it compares window.BUILD in the page with the version in sw.js).
 
 Offline handwriting: tools/hw.js (reader) and tools/hw-model.json (small digit network, MNIST + R) are injected
 by the build script. The reader learns the writer's own handwriting in browser storage (key mathreps-hw);
